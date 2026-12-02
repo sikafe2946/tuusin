@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>電力技術 テスト対策マスター | 3年4組</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Noto Sans JP"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap');
+
+    body {
+      font-family: 'Inter', 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 赤シート（暗記マスク）スタイル */
+    .red-sheet-hidden {
+      background: linear-gradient(135deg, #f97316, #ef4444) !important;
+      color: transparent !important;
+      border-color: transparent !important;
+      user-select: none;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25);
+    }
+    .red-sheet-hidden::after {
+      content: 'タップで表示';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .red-sheet-revealed {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    /* スムーズなスクロールバー */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF6F0] text-stone-800 dark:bg-[#1C1917] dark:text-stone-100 min-h-screen transition-colors duration-300">
+
+  <!-- 背景の装飾グラデーション（温かみのあるアンバー＆コーラル） -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-amber-300/20 dark:bg-amber-500/10 blur-3xl"></div>
+    <div class="absolute top-1/2 -left-32 w-80 h-80 rounded-full bg-rose-300/15 dark:bg-orange-500/10 blur-3xl"></div>
+    <div class="absolute -bottom-24 right-1/4 w-72 h-72 rounded-full bg-orange-200/20 dark:bg-rose-500/10 blur-3xl"></div>
+  </div>
+
+  <!-- メインラッパー -->
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pb-20 pt-4 sm:pt-6">
+
+    <!-- ヘッダーカード -->
+    <header class="rounded-3xl bg-[#FFFDF9]/90 dark:bg-[#26221F]/90 backdrop-blur-xl border border-stone-200/80 dark:border-stone-800 shadow-[0_8px_30px_rgb(120,90,60,0.06)] p-5 sm:p-6 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/25 shrink-0">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="3" width="16" height="15" rx="3"></rect>
+              <path d="M4 11h16"></path>
+              <path d="M12 3v8"></path>
+              <path d="m8 18-2 3"></path>
+              <path d="m16 18 2 3"></path>
+              <circle cx="8.5" cy="14.5" r="1"></circle>
+              <circle cx="15.5" cy="14.5" r="1"></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60">
+                3年4組 電力技術
+              </span>
+              <span class="text-xs text-stone-500 dark:text-stone-400 font-medium">
+                12月3日（木）3校時 テスト対策
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-stone-900 dark:text-stone-50 mt-1">
+              電力技術・鉄道システム マスター
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" title="テーマ切替" class="p-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700 transition">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          </button>
+          <button id="reset-open-btn" type="button" title="すべての学習記録をリセット" class="px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition flex items-center gap-1.5 text-xs font-bold">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">全リセット</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 進捗ステータスバー -->
+      <div class="mt-5 pt-4 border-t border-stone-100 dark:border-stone-800 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1.5">
+            <span class="text-stone-600 dark:text-stone-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-orange-500"></span> 穴埋め正解率
+            </span>
+            <span id="fill-progress-text" class="text-orange-600 dark:text-orange-400 font-bold">0 / 30 問</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
+            <div id="fill-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1.5">
+            <span class="text-stone-600 dark:text-stone-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 記述式 習得度
+            </span>
+            <span id="essay-progress-text" class="text-emerald-700 dark:text-emerald-400 font-bold">0 / 10 問</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
+            <div id="essay-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ナビゲーションタブ（1行固定） -->
+    <nav class="flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#FFFDF9]/90 dark:bg-[#26221F]/90 backdrop-blur border border-stone-200/80 dark:border-stone-800 shadow-sm mb-6">
+      <button type="button" data-tab="fill" class="tab-btn flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all">
+        <i data-lucide="pen-tool" class="w-4 h-4 shrink-0"></i>
+        <span>穴埋め演習</span>
+      </button>
+      <button type="button" data-tab="essay" class="tab-btn flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all">
+        <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+        <span>記述式対策</span>
+      </button>
+      <button type="button" data-tab="answers" class="tab-btn flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all">
+        <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+        <span>答え一覧・暗記</span>
+      </button>
+    </nav>
+
+    <!-- メインコンテンツ領域 -->
+    <main id="app-content"></main>
+
+  </div>
+
+  <!-- リセット確認モーダル -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm">
+    <div class="bg-[#FFFDF9] dark:bg-[#26221F] rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xl max-w-sm w-full p-6 animate-fade-up">
+      <div class="w-11 h-11 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4">
+        <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+      </div>
+      <h3 id="reset-modal-title" class="text-lg font-bold text-stone-900 dark:text-stone-50">学習記録をリセットしますか？</h3>
+      <p id="reset-modal-desc" class="text-sm text-stone-500 dark:text-stone-400 mt-1.5 leading-relaxed">
+        穴埋め問題の解答履歴や、記述式のメモ・自己採点結果がすべて初期状態に戻ります。
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button id="reset-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition">
+          キャンセル
+        </button>
+        <button id="reset-confirm-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white shadow-sm transition">
+          リセットする
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-bold shadow-lg items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    // ==========================================
+    // 問題データベース（プリント全問完全準拠）
+    // ==========================================
+    const FILL_QUESTIONS = [
+      {
+        id: 1,
+        parts: [
+          '昔の電車で使われていた DC モーターは、（ ',
+          ' ）と整流子の存在により定期的なメンテナンスが必要だったが、現在の主流である（ ',
+          ' ）モーターは小型軽量で高出力である。'
+        ],
+        blanks: [
+          { num: '①', answer: 'ブラシ', accept: ['ブラシ'], hint: '整流子に接触して電気を流す部品（3文字）' },
+          { num: '②', answer: '誘導', accept: ['誘導', '交流誘導', '三相誘導', '交流', 'AC'], hint: 'ブラシや整流子が不要な交流モーター（漢字2文字）' }
+        ],
+        explain: 'DC（直流）モーターはブラシが摩耗するため定期交換が必要でした。現在の主流である交流の誘導モーター（三相誘導電動機）は構造がシンプルで小型軽量・高出力・メンテナンスフリーです。'
+      },
+      {
+        id: 2,
+        parts: [
+          '電車の制御方法は、抵抗制御からチョッパ制御へと進化し、現在は周波数と電圧を自在にコントロールできる（ ',
+          ' ）制御が主流となっている。'
+        ],
+        blanks: [
+          { num: '③', answer: 'VVVFインバータ', accept: ['VVVFインバータ', 'VVVFインバーター', 'VVVF', 'インバータ', 'インバーター'], hint: 'Variable Voltage Variable Frequency の略＋変換装置' }
+        ],
+        explain: '可変電圧可変周波数（VVVF）インバータ制御により、直流電力を任意の周波数・電圧の交流に変換し、誘導モーターを滑らかかつ高効率に制御できます。'
+      },
+      {
+        id: 3,
+        parts: [
+          '昔の空気ブレーキは摩擦熱としてエネルギーを捨てていたが、現在の（ ',
+          ' ）ブレーキは減速時にモーターを発電機として働かせ、他の電車に電力を供給する。'
+        ],
+        blanks: [
+          { num: '④', answer: '回生', accept: ['回生'], hint: '電気を架線に戻して生かすブレーキ（漢字2文字）' }
+        ],
+        explain: '回生ブレーキは車両の運動エネルギーを電気エネルギーに変換して架線に戻し、近くを走る別の電車の加速電力などとして再利用する省エネ技術です。'
+      },
+      {
+        id: 4,
+        parts: [
+          '現在の電力変換装置には、主に（ ',
+          ' ）パワー半導体が使われている。'
+        ],
+        blanks: [
+          { num: '⑤', answer: 'シリコン', accept: ['シリコン', 'Si', 'ケイ素'], hint: '現在の半導体材料の主流（カタカナ4文字 / 元素記号Si）' }
+        ],
+        explain: '現在のインバータ装置（IGBTなど）の多くはシリコン（Si）製のパワー半導体が使われていますが、発熱ロスを減らす次世代材料への移行が進んでいます。'
+      },
+      {
+        id: 5,
+        parts: [
+          '発電所から送られた電気は鉄道専用の（ ',
+          ' ）で電圧変換され、架線から車両屋根上の（ ',
+          ' ）を通じて車内へ給電されたあと、車輪から（ ',
+          ' ）を通って戻る。'
+        ],
+        blanks: [
+          { num: '⑥', answer: '変電所', accept: ['変電所'], hint: '電圧を変換する施設（漢字3文字）' },
+          { num: '⑦', answer: 'パンタグラフ', accept: ['パンタグラフ', '集電装置'], hint: '車両の屋根上にあるひし形やシングルアームの装置' },
+          { num: '⑧', answer: 'レール', accept: ['レール', '軌道', '線路'], hint: '車輪が接している鉄の道（カタカナ3文字）' }
+        ],
+        explain: '電気は「変電所 → 架線 → パンタグラフ → 車両機器 → 車輪 → レール → 変電所」という閉じた回路（帰線回路）を通って循環しています。'
+      },
+      {
+        id: 6,
+        parts: [
+          'パンタグラフは架線の高低差に対応するため、（ ',
+          ' ）に動く仕組みになっている。'
+        ],
+        blanks: [
+          { num: '⑨', answer: '上下', accept: ['上下', '垂直', '柔軟'], hint: '高さの変化に合わせる方向（漢字2文字）' }
+        ],
+        explain: '踏切やトンネルなどで架線の高さが変わっても離線しないよう、バネや空気圧でパンタグラフが上下に柔軟に追従します。'
+      },
+      {
+        id: 7,
+        parts: [
+          '必要な分だけ電気を使う制御技術により、従来と比べて約（ ',
+          ' ）％のエネルギー削減を実現している。'
+        ],
+        blanks: [
+          { num: '⑩', answer: '40', accept: ['40', '４０', '50', '５０', '40〜50', '30'], hint: '抵抗制御の車両と比べた削減率（数字2桁：約40%）' }
+        ],
+        explain: '抵抗制御からVVVFインバータ制御・回生ブレーキへの進化により、従来車両と比較して約40%（条件によっては約40〜50%）もの消費電力量削減を実現しています。'
+      },
+      {
+        id: 8,
+        parts: [
+          '省エネのためには、動き出しや加速時のエネルギーを減らす車体の（ ',
+          ' ）化や、空気抵抗を減らすための（ ',
+          ' ）型のデザインも重要である。'
+        ],
+        blanks: [
+          { num: '⑪', answer: '軽量', accept: ['軽量'], hint: 'アルミ合金やステンレスを使って重さを減らすこと' },
+          { num: '⑫', answer: '流線', accept: ['流線'], hint: '空気の流れに沿った滑らかな形状（漢字2文字）' }
+        ],
+        explain: '車両を軽くする（軽量化）と発進・加速に必要なエネルギーが減り、先頭形状を流線型にすることで高速走行時の空気抵抗を抑えられます。'
+      },
+      {
+        id: 9,
+        parts: [
+          '昔は（ ',
+          ' ）やセンサを利用して列車の現在位置を把握していたほか、制限速度を超えると自動でブレーキが作動する（ ',
+          ' ）（自動列車制御装置）により事故が激減した。'
+        ],
+        blanks: [
+          { num: '⑬', answer: '軌道回路', accept: ['軌道回路'], hint: 'レールに電気を流し車輪の短絡で位置を検知する仕組み' },
+          { num: '⑭', answer: 'ATC', accept: ['ATC'], hint: 'Automatic Train Control の略（アルファベット3文字）' }
+        ],
+        explain: '軌道回路はレールを電気回路の一部として列車の在線を検知します。ATCは速度照査を行い、制限速度超過時に自動でブレーキをかける保安装置です。'
+      },
+      {
+        id: 10,
+        parts: [
+          '新幹線の先端に見られる（ ',
+          ' ）設計は、トンネル突入時の空気の圧縮を和らげる目的がある。'
+        ],
+        blanks: [
+          { num: '⑮', answer: '流線型', accept: ['流線型', '流線形', 'ロングノーズ', 'エアロストリーム'], hint: '空気抵抗やトンネル微気圧波を抑える尖った先端形状' }
+        ],
+        explain: '新幹線が高速でトンネルに突入すると前方の空気が急激に圧縮され、出口で大きな衝撃音（トンネル微気圧波）が発生します。これを防ぐため長い流線型（ロングノーズ）が採用されています。'
+      },
+      {
+        id: 11,
+        parts: [
+          '地上信号から無線制御の（ ',
+          ' ）へ移行したことで、リアルタイムに列車一本一本の正確な位置を制御できるようになった。'
+        ],
+        blanks: [
+          { num: '⑯', answer: 'CBTC', accept: ['CBTC'], hint: 'Communications-Based Train Control の略（アルファベット4文字）' }
+        ],
+        explain: 'CBTC（無線式列車制御システム）は地上設備を減らし、無線通信で列車の位置・速度をリアルタイムに把握して運転間隔を詰められる次世代システムです。'
+      },
+      {
+        id: 12,
+        parts: [
+          '無線制御の導入には、通信断絶による路線全体の一斉停止や、（ ',
+          ' ）攻撃、異常時の手動判断の難化といった新たなリスクがあり、対策として通信の（ ',
+          ' ）化が求められる。'
+        ],
+        blanks: [
+          { num: '⑰', answer: 'サイバー', accept: ['サイバー'], hint: 'ネットワーク経由の不正アクセスなど（カタカナ4文字）' },
+          { num: '⑱', answer: '二重', accept: ['二重', '冗長', '多重'], hint: '1系統が止まっても別系統で維持する仕組み（漢字2文字）' }
+        ],
+        explain: '無線やネットワークに依存するため、通信途絶やサイバー攻撃への対策が不可欠です。通信回線や制御装置の二重化（冗長化）で安全性を担保します。'
+      },
+      {
+        id: 13,
+        parts: [
+          '電車が停止する直前、回生ブレーキから空気ブレーキに切り替えることで発生する衝撃や揺れを防ぐため、停止の最後まで電気ブレーキを使う（ ',
+          ' ）ブレーキの研究が進められている。'
+        ],
+        blanks: [
+          { num: '⑲', answer: '純電気', accept: ['純電気', '全電気'], hint: '停止寸前まで電気だけで止まるブレーキ（漢字3文字）' }
+        ],
+        explain: '停止直前の「カックン」という衝動をなくし、ブレーキシューの摩耗も大幅に減らせる「純電気ブレーキ（全電気ブレーキ）」の導入が進んでいます。'
+      },
+      {
+        id: 14,
+        parts: [
+          '架線方式や第三軌条方式の課題である物理的接触による騒音や摩耗をなくすため、電磁誘導を利用した（ ',
+          ' ）給電（ワイヤレス給電）が提案されている。'
+        ],
+        blanks: [
+          { num: '⑳', answer: '非接触', accept: ['非接触'], hint: '触れずに電力を送ること（漢字3文字）' }
+        ],
+        explain: 'コイル間の電磁誘導などを使って、線路側と車両側が物理的に触れずに電力を送る非接触給電は、摩耗や騒音、景観の課題を解決する技術として研究されています。'
+      },
+      {
+        id: 15,
+        parts: [
+          'シリコン半導体での熱による電力ロスを減らすため、炭化ケイ素や（ ',
+          ' ）といった次世代パワー半導体の導入が期待されている。'
+        ],
+        blanks: [
+          { num: '㉑', answer: '窒化ガリウム', accept: ['窒化ガリウム', 'GaN'], hint: 'SiC（炭化ケイ素）と並ぶ次世代半導体材料（漢字＋カタカナ / GaN）' }
+        ],
+        explain: 'SiC（炭化ケイ素）やGaN（窒化ガリウム）は高温・高電圧に強く、スイッチング時の電力損失がシリコンより大幅に少ない次世代パワー半導体です。'
+      },
+      {
+        id: 16,
+        parts: [
+          '回生ブレーキで生じた電力を無駄にしないためには、車体を重くする車載バッテリーではなく、（ ',
+          ' ）蓄電装置や軽量な（ ',
+          ' ）電池の活用が有効である。'
+        ],
+        blanks: [
+          { num: '㉒', answer: '地上', accept: ['地上', '駅', '変電所'], hint: '車両ではなく線路側・変電所側に置くこと（漢字2文字）' },
+          { num: '㉓', answer: '全固体', accept: ['全固体', 'リチウムイオン'], hint: '電解質が固体で小型・軽量・高安全性の次世代電池（漢字3文字）' }
+        ],
+        explain: '駅や変電所に地上蓄電装置を設置すれば車重を増やさずに余剰電力を蓄えられます。車載する場合は軽量で高エネルギー密度な全固体電池などが期待されています。'
+      },
+      {
+        id: 17,
+        parts: [
+          '車内環境のスマート制御では、（ ',
+          ' ）によるリアルタイムデータ化と AI の学習を組み合わせ、混雑状況に応じた空調や照明の最適化、空いている車両への誘導を行う。'
+        ],
+        blanks: [
+          { num: '㉔', answer: 'IoT', accept: ['IoT', 'センサ', 'センサー'], hint: 'モノのインターネット（アルファベット3文字）' }
+        ],
+        explain: '車両各部のセンサをネットワークでつなぐIoT技術により、乗車率や温度をリアルタイムに収集し、AIが最適な空調制御や混雑緩和の案内を行います。'
+      },
+      {
+        id: 18,
+        parts: [
+          'パンタグラフを使わない架線なし電車には、バッテリー電車や（ ',
+          ' ）電車などがある。'
+        ],
+        blanks: [
+          { num: '㉕', answer: '水素', accept: ['水素', '燃料電池'], hint: '燃料電池を使って発電して走る電車（漢字2文字）' }
+        ],
+        explain: '架線レス車両には、蓄電池に充電して走るバッテリー電車（蓄電池電車）のほか、水素と酸素の反応で発電する水素（燃料電池）電車があります。'
+      },
+      {
+        id: 19,
+        parts: [
+          '架線なし電車は車両価格が従来の約（ ',
+          ' ）倍と高価であり、充電時間の確保によるダイヤへの影響や、充電駅での一時的な電力負荷などの課題がある。'
+        ],
+        blanks: [
+          { num: '㉖', answer: '2', accept: ['2', '２', '1.5', '1.5〜2'], hint: '大容量バッテリー等の搭載により従来の約何倍？（数字1桁）' }
+        ],
+        explain: '大容量バッテリーや充電制御システムを搭載するため車両価格が従来の約2倍に跳ね上がる点や、充電時間・急速充電時の電力ピークが課題とされています。'
+      },
+      {
+        id: 20,
+        parts: [
+          '架線なし電車は（ ',
+          ' ）化への貢献や災害時の運行に強みを持ち、都市部の短距離分岐線や中心市街地を走る（ ',
+          ' ）（次世代型路面電車）などで本領を発揮する。'
+        ],
+        blanks: [
+          { num: '㉗', answer: '脱炭素', accept: ['脱炭素', 'カーボンニュートラル', '省エネ'], hint: 'CO2排出を減らす取り組み（漢字3文字）' },
+          { num: '㉘', answer: 'LRT', accept: ['LRT'], hint: 'Light Rail Transit の略（アルファベット3文字）' }
+        ],
+        explain: 'ディーゼル気動車を置き換えて脱炭素化に貢献でき、架線がないため景観重視の中心市街地を走るLRT（次世代型路面電車）や短距離路線で力を発揮します。'
+      },
+      {
+        id: 21,
+        parts: [
+          '新幹線の最高速度は時速 320km であるのに対し、超電導リニアは（ ',
+          ' ）の力で車体を約 10cm 浮かせて走行し、最高速度時速（ ',
+          ' ）km を記録している。'
+        ],
+        blanks: [
+          { num: '㉙', answer: '磁気', accept: ['磁気', '磁力', '磁石', '超電導磁石'], hint: 'N極とS極の引き合い・反発する力（漢字2文字）' },
+          { num: '㉚', answer: '603', accept: ['603', '６０３', '500', '５００'], hint: '山梨実験線での世界最高記録（数字3桁：営業最高は500km）' }
+        ],
+        explain: '超電導磁石の磁気力で車体を約10cm浮上させて摩擦をゼロにし、試験走行で世界最高速度の時速603kmを記録しました（営業運転の最高速度は時速500km）。'
+      }
+    ];
+
+    const ESSAY_QUESTIONS = [
+      {
+        id: 1,
+        question: '現在の電車で広く使われている「回生ブレーキ」は、昔の空気ブレーキと比べてエネルギーの扱いにどのような違いがありますか。',
+        keywords: ['摩擦熱として捨てる', 'モーターを発電機として働かせる', '電気エネルギーに変換して再利用'],
+        modelAnswer: '昔の空気ブレーキは運動エネルギーを摩擦熱として大気中に捨てていたが、回生ブレーキは減速時にモーターを発電機として働かせ、電気エネルギーに変換して架線に戻し、他の電車などで再利用する点。',
+        point: '「捨てる（摩擦熱）」と「戻して再利用する（発電機）」の対比を明確に書くのがポイント！'
+      },
+      {
+        id: 2,
+        question: '鉄道の省エネ技術は、単に「消費電力を抑える」だけでなく、どのような点に着目して発展してきましたか。',
+        keywords: ['車体の軽量化・流線型デザイン', 'エネルギーの回収・再利用', '必要な分だけ使う制御'],
+        modelAnswer: '車体の軽量化や流線型デザインによって走行時のエネルギー消費自体を減らすことに加え、減速時のエネルギーを回生ブレーキや地上蓄電装置で回収・再利用し、エネルギーを無駄なく循環させる点に着目して発展してきた。',
+        point: '「使う量を減らす工夫（制御・軽量化・流線型）」と「回収・再利用する工夫（回生・蓄電）」の両面を書くと完璧。'
+      },
+      {
+        id: 3,
+        question: '無線列車制御（CBTC）の導入によって新たに生じたリスクを2つ挙げなさい。',
+        keywords: ['通信断絶による路線全体の一斉停止', 'サイバー攻撃', '異常時の手動判断の難化'],
+        modelAnswer: '①通信断絶による路線全体の一斉停止のリスク、②外部からのサイバー攻撃を受けるリスク。（※「異常時の手動判断の難化」でも可）',
+        point: '穴埋め12番の内容そのまま！この中から2つ正確に挙げられればOK。'
+      },
+      {
+        id: 4,
+        question: '現在の電車が停止する直前に「カックン」という音や揺れが生じる原因を、ブレーキの仕組みに触れて説明しなさい。',
+        keywords: ['低速域で回生ブレーキが効かなくなる', '空気ブレーキへの切り替え', '制動力の段差'],
+        modelAnswer: '減速中は主に回生ブレーキを使っているが、停止直前の低速になると十分な発電ができなくなるため、摩擦を使う空気ブレーキに切り替える。この切り替え時に制動力の段差が生じるため、衝撃や揺れが発生する。',
+        point: '「回生ブレーキ → 空気ブレーキへの切り替え」という仕組みを必ず入れること。'
+      },
+      {
+        id: 5,
+        question: '架線方式や第三軌条方式といった従来の「接触式の給電」には、どのような課題点がありますか。2つ挙げなさい。',
+        keywords: ['物理的接触による摩耗・メンテナンス', '騒音や火花の発生'],
+        modelAnswer: '①パンタグラフや集電靴と架線・軌条が物理的に接触することによる摩耗と交換の手間、②接触や離線に伴う騒音や火花（アーク）の発生。',
+        point: '穴埋め14番「物理的接触による騒音や摩耗」を2つの要素に分けて書けばOK。'
+      },
+      {
+        id: 6,
+        question: '回生ブレーキで作った電力を車載の従来型バッテリーに貯めようとすると、なぜ非効率になってしまうのですか。',
+        keywords: ['バッテリーが重く車体重量が増える', '加速時の消費電力が増加', '省エネ効果が相殺される'],
+        modelAnswer: '従来型バッテリーは重いため、車両に載せると車体重量が増して加速時により多くの電力を消費してしまい、せっかく回収した省エネ効果が相殺されてしまうから。',
+        point: '「車体が重くなる → 加速に余計な電力が必要になる」という因果関係を押さえよう。'
+      },
+      {
+        id: 7,
+        question: '架線なし（バッテリー式など）の電車を導入することで得られるメリットを2つ挙げなさい。',
+        keywords: ['架線設備不要（景観向上・建設費削減）', '災害・停電時の運行強み', '脱炭素化への貢献'],
+        modelAnswer: '①架線や電柱などの地上設備が不要になり、景観の向上や設備の建設・維持コスト削減につながる点、②災害や停電時でも蓄電池の電力で自力運行できる点。（脱炭素化への貢献も可）',
+        point: '「設備・景観」「災害時の強み」「脱炭素」の中から2つ挙げる。'
+      },
+      {
+        id: 8,
+        question: '架線なし電車をすべての路線ではなく「特定の路線（短距離分岐線やLRTなど）」で活用すべきとされる理由を、課題点に触れながら説明しなさい。',
+        keywords: ['車両価格が高価（約2倍）', '充電時間の確保によるダイヤへの影響', '充電駅での一時的な電力負荷'],
+        modelAnswer: '架線なし電車は車両価格が従来の約2倍と高価であり、長距離運行では充電時間の確保によるダイヤへの影響や充電駅での一時的な電力負荷が大きくなるため、走行距離が短く折り返し充電しやすい短距離分岐線やLRTでの活用が適している。',
+        point: '穴埋め19番の3つの課題（価格2倍・充電時間とダイヤ・充電駅の電力負荷）に触れて結論づける。'
+      },
+      {
+        id: 9,
+        question: '超電導リニアが新幹線よりも圧倒的に速い速度を出せる理由を、走行方式の違いから説明しなさい。',
+        keywords: ['車輪とレールの摩擦抵抗がない', '磁力で約10cm浮上', '非接触走行'],
+        modelAnswer: '新幹線は車輪とレールが接触して走るため摩擦抵抗や速度の限界があるが、超電導リニアは磁力によって車体を約10cm浮かせて非接触で走行するため、レールとの摩擦抵抗がなくなり圧倒的な高速走行が可能になる。',
+        point: '「車輪とレールの接触（摩擦）」と「磁力による約10cm浮上（非接触）」を比較する。'
+      },
+      {
+        id: 10,
+        question: 'リニア中央新幹線は速度が新幹線の約2倍であるにもかかわらず、消費電力は約5倍に達します。電力消費が大きくなる主な要因を2つ挙げなさい。',
+        keywords: ['空気抵抗の急増（速度の2乗に比例）', '磁気浮上・超電導冷却の電力消費'],
+        modelAnswer: '①空気抵抗は速度の2乗に比例して急増するため、時速500km走行では非常に大きな推進力が必要になる点、②車体を磁気浮上させる力や、超電導磁石を極低温に冷却し続けるための電力消費が大きい点。',
+        point: '「空気抵抗（速度の2乗で増える）」と「浮上・超電導冷却のための電力」の2点がカギ。'
+      }
+    ];
+
+    // ==========================================
+    // 状態管理（localStorage 安全保存）
+    // ==========================================
+    const STORAGE_KEY = 'power_tech_study_v1';
+    const defaultState = {
+      activeTab: 'fill', // 'fill' | 'essay' | 'answers'
+      fillMode: 'card',  // 'card' | 'list'
+      currentFillIdx: 0,
+      fillFilter: 'all', // 'all' | 'wrong'
+      fillInputs: {},    // { '①': 'ブラシ', ... }
+      fillResults: {},   // { '①': true | false }
+      fillHints: {},     // { '①': true }
+      essayInputs: {},   // { 1: '...' }
+      essayStatus: {},   // { 1: 'mastered' | 'review' | 'none' }
+      essayOpenModel: {},// { 1: true }
+      answerFilter: 'all', // 'all' | 'fill' | 'essay' | 'weak'
+      redSheetAll: false,
+      redSheetRevealed: {}, // { 'fill-①': true, 'essay-1': true }
+      darkMode: false
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return { ...defaultState, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+      return { ...defaultState };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // テーマ適用
+    function applyTheme() {
+      if (state.darkMode) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    // トースト表示
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      msgEl.textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2200);
+    }
+
+    // 文字列正規化（正誤判定用）
+    function normalizeAnswer(str) {
+      return (str || '')
+        .trim()
+        .replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+        .replace(/[\s　\-ー・]/g, '')
+        .replace(/(モーター|ブレーキ|制御|給電|電車|電池|攻撃|化|型|％|%|km)$/i, '')
+        .toLowerCase();
+    }
+
+    function checkBlankAnswer(blank, userVal) {
+      const normUser = normalizeAnswer(userVal);
+      if (!normUser) return false;
+      return blank.accept.some(acc => normalizeAnswer(acc) === normUser);
+    }
+
+    // ==========================================
+    // 進捗バー更新
+    // ==========================================
+    function updateProgress() {
+      const totalBlanks = 30;
+      const correctBlanks = Object.values(state.fillResults).filter(v => v === true).length;
+      const fillPct = Math.round((correctBlanks / totalBlanks) * 100);
+      document.getElementById('fill-progress-text').textContent = `${correctBlanks} / ${totalBlanks} 問`;
+      document.getElementById('fill-progress-bar').style.width = `${fillPct}%`;
+
+      const totalEssays = ESSAY_QUESTIONS.length;
+      const masteredEssays = Object.values(state.essayStatus).filter(v => v === 'mastered').length;
+      const essayPct = Math.round((masteredEssays / totalEssays) * 100);
+      document.getElementById('essay-progress-text').textContent = `${masteredEssays} / ${totalEssays} 問`;
+      document.getElementById('essay-progress-bar').style.width = `${essayPct}%`;
+    }
+
+    // タブUI更新
+    function updateTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        if (isActive) {
+          btn.className = 'tab-btn flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white shadow-md shadow-orange-500/20';
+        } else {
+          btn.className = 'tab-btn flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800';
+        }
+      });
+    }
+
+    // ==========================================
+    // メイン描画
+    // ==========================================
+    function render() {
+      applyTheme();
+      updateProgress();
+      updateTabs();
+
+      const container = document.getElementById('app-content');
+      if (state.activeTab === 'fill') {
+        container.innerHTML = renderFillTab();
+        attachFillListeners();
+      } else if (state.activeTab === 'essay') {
+        container.innerHTML = renderEssayTab();
+        attachEssayListeners();
+      } else {
+        container.innerHTML = renderAnswersTab();
+        attachAnswersListeners();
+      }
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // ==========================================
+    // 1. 穴埋め演習タブ
+    // ==========================================
+    function getFilteredFillQuestions() {
+      if (state.fillFilter === 'wrong') {
+        const filtered = FILL_QUESTIONS.filter(q =>
+          q.blanks.some(b => state.fillResults[b.num] !== true)
+        );
+        return filtered.length > 0 ? filtered : FILL_QUESTIONS;
+      }
+      return FILL_QUESTIONS;
+    }
+
+    function renderFillSentence(q, interactive = true) {
+      let html = '';
+      q.parts.forEach((part, idx) => {
+        html += `<span class="leading-loose">${part}</span>`;
+        if (idx < q.blanks.length) {
+          const b = q.blanks[idx];
+          const val = state.fillInputs[b.num] || '';
+          const res = state.fillResults[b.num];
+          let borderClass = 'border-stone-300 dark:border-stone-600 bg-[#FAF6F0] dark:bg-stone-800/80 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20';
+          if (res === true) {
+            borderClass = 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-bold';
+          } else if (res === false) {
+            borderClass = 'border-rose-500 bg-rose-50/80 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300';
+          }
+          if (interactive) {
+            const widthCh = Math.max(b.answer.length + 3, 7);
+            html += `
+              <span class="inline-flex items-center gap-1 mx-1 my-1 align-middle">
+                <span class="text-xs font-extrabold text-orange-600 dark:text-orange-400">${b.num}</span>
+                <input
+                  type="text"
+                  data-blank="${b.num}"
+                  value="${escapeHtml(val)}"
+                  placeholder="入力..."
+                  style="width: ${Math.min(widthCh, 16)}ch"
+                  class="fill-input px-2.5 py-1 text-sm sm:text-base rounded-xl border-2 outline-none transition-all text-center ${borderClass}"
+                />
+              </span>
+            `;
+          }
+        }
+      });
+      return html;
+    }
+
+    function renderFillCompletionBanner() {
+      const totalBlanks = 30;
+      const answeredCount = Object.keys(state.fillResults).length;
+      const correctCount = Object.values(state.fillResults).filter(v => v === true).length;
+      return `
+        <div class="mt-5 rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50/80 to-rose-50/80 dark:from-amber-950/40 dark:via-orange-950/30 dark:to-rose-950/30 border border-amber-200/80 dark:border-amber-800/50 p-5 sm:p-6 shadow-sm animate-fade-up">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md shadow-orange-500/20 shrink-0">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-stone-900 dark:text-stone-50">
+                  ${correctCount === totalBlanks ? '全30問パーフェクト達成！' : '最後までお疲れさまでした！'}
+                </h3>
+                <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 mt-0.5">
+                  現在の正解：<span class="font-extrabold text-orange-600 dark:text-orange-400">${correctCount} / ${totalBlanks}</span>（解答済み ${answeredCount} 項目）
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${correctCount < totalBlanks ? `
+                <button type="button" id="banner-wrong-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#FFFDF9] dark:bg-stone-800 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700 hover:bg-amber-100/70 transition flex items-center gap-1.5">
+                  <i data-lucide="filter" class="w-3.5 h-3.5"></i> 未正解だけ復習
+                </button>
+              ` : ''}
+              <button type="button" class="reset-fill-only-btn px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-rose-500 hover:opacity-95 text-white shadow-sm transition flex items-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 穴埋めをリセットしてやり直す
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFillTab() {
+      const list = getFilteredFillQuestions();
+      const unmasteredCount = FILL_QUESTIONS.filter(q => q.blanks.some(b => state.fillResults[b.num] !== true)).length;
+      const hasAnyFillProgress = Object.keys(state.fillInputs).length > 0 || Object.keys(state.fillResults).length > 0;
+
+      const toolbar = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex items-center gap-2">
+            <button type="button" data-fill-mode="card" class="fill-mode-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${state.fillMode === 'card' ? 'bg-stone-800 text-white border-stone-800 dark:bg-stone-100 dark:text-stone-900 dark:border-stone-100' : 'bg-[#FFFDF9] dark:bg-[#26221F] text-stone-600 dark:text-stone-300 border-stone-200 dark:border-stone-700'}">
+              1問ずつ集中
+            </button>
+            <button type="button" data-fill-mode="list" class="fill-mode-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${state.fillMode === 'list' ? 'bg-stone-800 text-white border-stone-800 dark:bg-stone-100 dark:text-stone-900 dark:border-stone-100' : 'bg-[#FFFDF9] dark:bg-[#26221F] text-stone-600 dark:text-stone-300 border-stone-200 dark:border-stone-700'}">
+              全問リスト
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="toggle-fill-filter" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${state.fillFilter === 'wrong' ? 'bg-amber-50 border-amber-300 text-amber-800 dark:bg-amber-950/60 dark:border-amber-700 dark:text-amber-300' : 'bg-[#FFFDF9] dark:bg-[#26221F] text-stone-600 dark:text-stone-300 border-stone-200 dark:border-stone-700'}">
+              <i data-lucide="filter" class="w-3.5 h-3.5"></i>
+              ${state.fillFilter === 'wrong' ? `未正解のみ (${unmasteredCount}問)` : 'すべて表示 (21問)'}
+            </button>
+            ${hasAnyFillProgress ? `
+              <button type="button" class="reset-fill-only-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-rose-200 dark:border-rose-800/70 bg-rose-50/70 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 hover:bg-rose-100/80 transition flex items-center gap-1">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                リセット
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      if (state.fillMode === 'card') {
+        const safeIdx = Math.min(state.currentFillIdx, list.length - 1);
+        const q = list[safeIdx];
+        const allEvaluated = q.blanks.every(b => state.fillResults[b.num] !== undefined);
+        const allCorrect = q.blanks.every(b => state.fillResults[b.num] === true);
+        const isLastQuestion = safeIdx === list.length - 1;
+        const allAnsweredInDeck = Object.keys(state.fillResults).length >= 30;
+
+        // 選択肢アシスト（シャッフル済みキーワードチップ）
+        const chipPool = getChoiceChips(q);
+
+        return `
+          ${toolbar}
+          <div class="rounded-3xl bg-[#FFFDF9] dark:bg-[#26221F] border border-stone-200/80 dark:border-stone-800 shadow-[0_8px_30px_rgb(120,90,60,0.06)] p-5 sm:p-8 animate-fade-up">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full bg-orange-50 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border border-orange-200/70 dark:border-orange-800/50 text-xs font-extrabold">
+                  Q${q.id} / 21
+                </span>
+                <span class="text-xs text-stone-400 font-medium">
+                  空欄 ${q.blanks.map(b => b.num).join('・')}
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="fill-prev-btn" ${safeIdx === 0 ? 'disabled' : ''} class="p-2 rounded-xl border border-stone-200 dark:border-stone-700 disabled:opacity-30 hover:bg-stone-50 dark:hover:bg-stone-800 transition">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <span class="text-xs font-bold text-stone-500 px-1">${safeIdx + 1} / ${list.length}</span>
+                <button type="button" id="fill-next-btn" ${isLastQuestion ? 'disabled' : ''} class="p-2 rounded-xl border border-stone-200 dark:border-stone-700 disabled:opacity-30 hover:bg-stone-50 dark:hover:bg-stone-800 transition">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="text-base sm:text-lg text-stone-800 dark:text-stone-100 leading-relaxed font-medium">
+              ${renderFillSentence(q, true)}
+            </div>
+
+            <!-- クイック選択チップ（入力補助） -->
+            <div class="mt-6 pt-5 border-t border-stone-100 dark:border-stone-800">
+              <p class="text-[11px] font-bold text-stone-400 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-orange-500"></i> タップで入力（候補キーワード）
+              </p>
+              <div class="flex flex-wrap gap-2">
+                ${chipPool.map(word => `
+                  <button type="button" data-chip="${escapeHtml(word)}" data-qid="${q.id}" class="chip-insert-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-orange-50 hover:text-orange-700 dark:bg-stone-800 dark:hover:bg-orange-950/70 dark:hover:text-orange-300 text-stone-700 dark:text-stone-200 border border-stone-200/70 dark:border-stone-700 transition">
+                    ${escapeHtml(word)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- アクションボタン -->
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button type="button" data-check-q="${q.id}" class="check-q-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:opacity-95 text-white shadow-md shadow-orange-500/20 transition flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4"></i> 答え合わせ
+                </button>
+                <button type="button" data-hint-q="${q.id}" class="hint-q-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition flex items-center gap-1.5">
+                  <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i> ヒント
+                </button>
+              </div>
+              <button type="button" data-reveal-q="${q.id}" class="reveal-q-btn text-xs font-bold text-stone-500 hover:text-orange-600 dark:hover:text-orange-400 underline underline-offset-4 transition">
+                模範解答をセット
+              </button>
+            </div>
+
+            <!-- ヒント表示 -->
+            ${q.blanks.some(b => state.fillHints[b.num]) ? `
+              <div class="mt-4 p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+                ${q.blanks.map(b => `<div><span class="font-bold">${b.num} ヒント:</span> ${b.hint}</div>`).join('')}
+              </div>
+            ` : ''}
+
+            <!-- 判定＆解説 -->
+            ${allEvaluated ? `
+              <div class="mt-5 p-4 sm:p-5 rounded-2xl border ${allCorrect ? 'bg-emerald-50/80 border-emerald-200 dark:bg-emerald-950/30 dark:border-emerald-800/60' : 'bg-rose-50/70 border-rose-200 dark:bg-rose-950/30 dark:border-rose-800/60'} animate-fade-up">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2 font-extrabold text-sm ${allCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+                    <i data-lucide="${allCorrect ? 'check-circle-2' : 'x-circle'}" class="w-5 h-5"></i>
+                    ${allCorrect ? '正解！いい調子です' : 'おしい！正解を確認しよう'}
+                  </div>
+                  ${!isLastQuestion ? `
+                    <button type="button" id="inline-next-btn" class="px-3 py-1 rounded-lg text-xs font-bold bg-white/90 dark:bg-stone-800 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-700 hover:bg-stone-50 transition flex items-center gap-1">
+                      次の問題へ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                  ` : ''}
+                </div>
+                <div class="flex flex-wrap gap-2 mb-3">
+                  ${q.blanks.map(b => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-white/90 dark:bg-stone-900/90 border border-stone-200/80 dark:border-stone-700">
+                      <span class="text-orange-600 dark:text-orange-400">${b.num}</span>
+                      <span class="text-stone-900 dark:text-stone-50">${b.answer}</span>
+                    </span>
+                  `).join('')}
+                </div>
+                <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                  ${q.explain}
+                </p>
+              </div>
+            ` : ''}
+          </div>
+
+          ${(isLastQuestion || allAnsweredInDeck) ? renderFillCompletionBanner() : ''}
+
+          <!-- 問題ジャンパー（ドットナビ） -->
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-1.5">
+            ${list.map((item, i) => {
+              const done = item.blanks.every(b => state.fillResults[b.num] === true);
+              const wrong = item.blanks.some(b => state.fillResults[b.num] === false);
+              const current = i === safeIdx;
+              let cls = 'bg-[#FFFDF9] dark:bg-[#26221F] text-stone-500 border-stone-200 dark:border-stone-700';
+              if (done) cls = 'bg-emerald-500 text-white border-emerald-500';
+              else if (wrong) cls = 'bg-rose-500 text-white border-rose-500';
+              if (current) cls += ' ring-2 ring-orange-500 ring-offset-2 dark:ring-offset-[#1C1917] scale-110';
+              return `
+                <button type="button" data-jump-idx="${i}" class="jump-idx-btn w-8 h-8 rounded-xl text-xs font-bold border transition ${cls}">
+                  ${item.id}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        // 全問リストモード
+        return `
+          ${toolbar}
+          <div class="space-y-4">
+            ${list.map(q => {
+              const allCorrect = q.blanks.every(b => state.fillResults[b.num] === true);
+              const anyEvaluated = q.blanks.some(b => state.fillResults[b.num] !== undefined);
+              return `
+                <div class="rounded-2xl bg-[#FFFDF9] dark:bg-[#26221F] border border-stone-200/80 dark:border-stone-800 shadow-sm p-5 animate-fade-up">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 text-xs font-extrabold">
+                      問 ${q.id}
+                    </span>
+                    <div class="flex items-center gap-2">
+                      ${anyEvaluated ? `
+                        <span class="text-xs font-bold ${allCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">
+                          ${allCorrect ? '✓ 正解' : '要確認'}
+                        </span>
+                      ` : ''}
+                      <button type="button" data-check-q="${q.id}" class="check-q-btn px-3 py-1 rounded-lg text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-95 text-white transition">
+                        判定
+                      </button>
+                      <button type="button" data-reveal-q="${q.id}" class="reveal-q-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+                        答え
+                      </button>
+                    </div>
+                  </div>
+                  <div class="text-sm sm:text-base text-stone-800 dark:text-stone-100 leading-relaxed">
+                    ${renderFillSentence(q, true)}
+                  </div>
+                  ${anyEvaluated && !allCorrect ? `
+                    <div class="mt-3 text-xs text-rose-600 dark:text-rose-400 font-semibold">
+                      正解：${q.blanks.map(b => `${b.num} ${b.answer}`).join(' ／ ')}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+          ${renderFillCompletionBanner()}
+        `;
+      }
+    }
+
+    function getChoiceChips(q) {
+      const answers = q.blanks.map(b => b.answer);
+      const distractors = [
+        'ブラシ', '誘導', 'VVVFインバータ', '回生', 'シリコン', '変電所', 'パンタグラフ',
+        'レール', '上下', '40', '軽量', '流線', '軌道回路', 'ATC', 'CBTC', 'サイバー',
+        '二重', '純電気', '非接触', '窒化ガリウム', '地上', '全固体', 'IoT', '水素',
+        '2', '脱炭素', 'LRT', '磁気', '603'
+      ].filter(w => !answers.includes(w));
+      const picked = [];
+      for (let i = 0; i < 4; i++) {
+        picked.push(distractors[(q.id * 5 + i * 3) % distractors.length]);
+      }
+      const combined = [...answers, ...picked];
+      return combined.sort((a, b) => (a.charCodeAt(0) + q.id) % 7 - (b.charCodeAt(0) + q.id) % 7);
+    }
+
+    function attachFillListeners() {
+      document.querySelectorAll('.fill-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.fillMode = btn.dataset.fillMode;
+          saveState();
+          render();
+        });
+      });
+
+      const filterBtn = document.getElementById('toggle-fill-filter');
+      if (filterBtn) {
+        filterBtn.addEventListener('click', () => {
+          state.fillFilter = state.fillFilter === 'all' ? 'wrong' : 'all';
+          state.currentFillIdx = 0;
+          saveState();
+          render();
+        });
+      }
+
+      const bannerWrongBtn = document.getElementById('banner-wrong-btn');
+      if (bannerWrongBtn) {
+        bannerWrongBtn.addEventListener('click', () => {
+          state.fillFilter = 'wrong';
+          state.currentFillIdx = 0;
+          saveState();
+          render();
+        });
+      }
+
+      document.querySelectorAll('.reset-fill-only-btn').forEach(btn => {
+        btn.addEventListener('click', () => openResetModal('fill'));
+      });
+
+      document.querySelectorAll('.fill-input').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const num = e.target.dataset.blank;
+          state.fillInputs[num] = e.target.value;
+          saveState();
+        });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            const q = FILL_QUESTIONS.find(item => item.blanks.some(b => b.num === e.target.dataset.blank));
+            if (q) evaluateQuestion(q.id);
+          }
+        });
+      });
+
+      document.querySelectorAll('.chip-insert-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const word = btn.dataset.chip;
+          const qid = Number(btn.dataset.qid);
+          const q = FILL_QUESTIONS.find(item => item.id === qid);
+          if (!q) return;
+          let target = q.blanks.find(b => !state.fillInputs[b.num]);
+          if (!target) target = q.blanks.find(b => state.fillResults[b.num] !== true) || q.blanks[0];
+          state.fillInputs[target.num] = word;
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll('.check-q-btn').forEach(btn => {
+        btn.addEventListener('click', () => evaluateQuestion(Number(btn.dataset.checkQ)));
+      });
+
+      document.querySelectorAll('.hint-q-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = FILL_QUESTIONS.find(item => item.id === Number(btn.dataset.hintQ));
+          if (q) {
+            q.blanks.forEach(b => { state.fillHints[b.num] = true; });
+            saveState();
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll('.reveal-q-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = FILL_QUESTIONS.find(item => item.id === Number(btn.dataset.revealQ));
+          if (q) {
+            q.blanks.forEach(b => {
+              state.fillInputs[b.num] = b.answer;
+              state.fillResults[b.num] = true;
+            });
+            saveState();
+            render();
+          }
+        });
+      });
+
+      const prevBtn = document.getElementById('fill-prev-btn');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (state.currentFillIdx > 0) {
+            state.currentFillIdx--;
+            saveState();
+            render();
+          }
+        });
+      }
+      const nextBtn = document.getElementById('fill-next-btn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          const list = getFilteredFillQuestions();
+          if (state.currentFillIdx < list.length - 1) {
+            state.currentFillIdx++;
+            saveState();
+            render();
+          }
+        });
+      }
+      const inlineNextBtn = document.getElementById('inline-next-btn');
+      if (inlineNextBtn) {
+        inlineNextBtn.addEventListener('click', () => {
+          const list = getFilteredFillQuestions();
+          if (state.currentFillIdx < list.length - 1) {
+            state.currentFillIdx++;
+            saveState();
+            render();
+          }
+        });
+      }
+
+      document.querySelectorAll('.jump-idx-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentFillIdx = Number(btn.dataset.jumpIdx);
+          saveState();
+          render();
+        });
+      });
+    }
+
+    function evaluateQuestion(qid) {
+      const q = FILL_QUESTIONS.find(item => item.id === qid);
+      if (!q) return;
+      q.blanks.forEach(b => {
+        const val = state.fillInputs[b.num] || '';
+        state.fillResults[b.num] = checkBlankAnswer(b, val);
+      });
+      saveState();
+      render();
+    }
+
+    // ==========================================
+    // 2. 記述式対策タブ
+    // ==========================================
+    function renderEssayTab() {
+      const masteredCount = Object.values(state.essayStatus).filter(v => v === 'mastered').length;
+      const hasEssayProgress = Object.keys(state.essayInputs).length > 0 || Object.keys(state.essayStatus).length > 0;
+      return `
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/60 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-start gap-3 flex-1 min-w-[220px]">
+              <i data-lucide="info" class="w-5 h-5 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5"></i>
+              <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed">
+                テストに出る全10問の記述対策です。自分の言葉でメモを書いてから「模範解答を見る」を開き、必須キーワードが入っているかチェックしよう！
+              </p>
+            </div>
+            ${hasEssayProgress ? `
+              <button type="button" class="reset-essay-only-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-rose-200 dark:border-rose-800 bg-white/80 dark:bg-stone-900 text-rose-600 dark:text-rose-300 hover:bg-rose-50 transition flex items-center gap-1.5 shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 記述をリセット
+              </button>
+            ` : ''}
+          </div>
+
+          ${ESSAY_QUESTIONS.map(eq => {
+            const status = state.essayStatus[eq.id] || 'none';
+            const isOpen = !!state.essayOpenModel[eq.id];
+            const userMemo = state.essayInputs[eq.id] || '';
+            return `
+              <div class="rounded-3xl bg-[#FFFDF9] dark:bg-[#26221F] border border-stone-200/80 dark:border-stone-800 shadow-[0_6px_24px_rgb(120,90,60,0.05)] p-5 sm:p-6 animate-fade-up">
+                <div class="flex items-start justify-between gap-3 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-stone-800 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-extrabold">
+                      記述 ${eq.id}
+                    </span>
+                    ${status === 'mastered' ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 text-xs font-bold">習得済み</span>' : ''}
+                    ${status === 'review' ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 text-xs font-bold">要復習</span>' : ''}
+                  </div>
+                </div>
+
+                <h3 class="text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50 leading-snug mb-4">
+                  ${eq.question}
+                </h3>
+
+                <textarea
+                  data-essay-input="${eq.id}"
+                  rows="2"
+                  placeholder="ここに自分の回答メモを入力（頭の中で考えてもOK）..."
+                  class="essay-textarea w-full rounded-2xl border border-stone-200 dark:border-stone-700 bg-[#FAF6F0] dark:bg-stone-800/60 p-3.5 text-sm text-stone-800 dark:text-stone-100 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition"
+                >${escapeHtml(userMemo)}</textarea>
+
+                <div class="mt-3.5 flex flex-wrap items-center justify-between gap-3">
+                  <button type="button" data-toggle-model="${eq.id}" class="toggle-model-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 ${isOpen ? 'bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-200' : 'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white shadow-sm'}">
+                    <i data-lucide="${isOpen ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>
+                    ${isOpen ? '模範解答を隠す' : '模範解答・ポイントを見る'}
+                  </button>
+
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-essay-rate="${eq.id}" data-rate="mastered" class="essay-rate-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition ${status === 'mastered' ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50'}">
+                      完璧！
+                    </button>
+                    <button type="button" data-essay-rate="${eq.id}" data-rate="review" class="essay-rate-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition ${status === 'review' ? 'bg-amber-500 border-amber-500 text-white' : 'border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 hover:bg-amber-50 dark:hover:bg-amber-950/50'}">
+                      要復習
+                    </button>
+                  </div>
+                </div>
+
+                ${isOpen ? `
+                  <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-[#FAF6F0] dark:bg-stone-800/70 border border-stone-200/80 dark:border-stone-700/80 animate-fade-up space-y-3">
+                    <div>
+                      <span class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400">模範解答</span>
+                      <p class="text-sm sm:text-base text-stone-800 dark:text-stone-100 font-medium leading-relaxed mt-1">
+                        ${eq.modelAnswer}
+                      </p>
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">採点キーワード</span>
+                      <div class="flex flex-wrap gap-1.5 mt-1.5">
+                        ${eq.keywords.map(kw => `
+                          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FFFDF9] dark:bg-stone-900 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300">
+                            ${kw}
+                          </span>
+                        `).join('')}
+                      </div>
+                    </div>
+                    <div class="text-xs text-stone-500 dark:text-stone-400 flex items-start gap-1.5 pt-1 border-t border-stone-200/60 dark:border-stone-700/60">
+                      <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5"></i>
+                      <span>${eq.point}</span>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+
+          <div class="rounded-3xl bg-gradient-to-br from-emerald-50/90 via-teal-50/70 to-amber-50/70 dark:from-emerald-950/30 dark:via-stone-900 dark:to-amber-950/20 border border-emerald-200/80 dark:border-emerald-800/50 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-extrabold text-stone-900 dark:text-stone-50">
+                記述式 10問お疲れさまでした！
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 mt-0.5">
+                習得済み：<span class="font-extrabold text-emerald-700 dark:text-emerald-400">${masteredCount} / 10 問</span>
+              </p>
+            </div>
+            <button type="button" class="reset-essay-only-btn px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-rose-500 hover:opacity-95 text-white shadow-sm transition flex items-center gap-1.5 self-start sm:self-auto">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 記述をリセットしてやり直す
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function attachEssayListeners() {
+      document.querySelectorAll('.essay-textarea').forEach(el => {
+        el.addEventListener('input', (e) => {
+          state.essayInputs[Number(e.target.dataset.essayInput)] = e.target.value;
+          saveState();
+        });
+      });
+
+      document.querySelectorAll('.toggle-model-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.toggleModel);
+          state.essayOpenModel[id] = !state.essayOpenModel[id];
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll('.essay-rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.essayRate);
+          const rate = btn.dataset.rate;
+          state.essayStatus[id] = state.essayStatus[id] === rate ? 'none' : rate;
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll('.reset-essay-only-btn').forEach(btn => {
+        btn.addEventListener('click', () => openResetModal('essay'));
+      });
+    }
+
+    // ==========================================
+    // 3. 答え一覧・暗記シートタブ
+    // ==========================================
+    function renderAnswersTab() {
+      const filter = state.answerFilter;
+      const showFill = filter === 'all' || filter === 'fill' || filter === 'weak';
+      const showEssay = filter === 'all' || filter === 'essay' || filter === 'weak';
+
+      const fillItems = FILL_QUESTIONS.filter(q => {
+        if (filter !== 'weak') return true;
+        return q.blanks.some(b => state.fillResults[b.num] !== true);
+      });
+
+      const essayItems = ESSAY_QUESTIONS.filter(eq => {
+        if (filter !== 'weak') return true;
+        return state.essayStatus[eq.id] !== 'mastered';
+      });
+
+      return `
+        <div class="space-y-5 animate-fade-up">
+          <!-- コントロールバー -->
+          <div class="rounded-2xl bg-[#FFFDF9] dark:bg-[#26221F] border border-stone-200/80 dark:border-stone-800 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[
+                { id: 'all', label: 'すべて' },
+                { id: 'fill', label: '穴埋め (①〜㉚)' },
+                { id: 'essay', label: '記述式 (1〜10)' },
+                { id: 'weak', label: '未習得のみ' }
+              ].map(f => `
+                <button type="button" data-ans-filter="${f.id}" class="ans-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ${filter === f.id ? 'bg-stone-800 text-white dark:bg-stone-100 dark:text-stone-900' : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700'}">
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="toggle-red-sheet" class="px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 ${state.redSheetAll ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-md shadow-rose-500/20' : 'bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800'}">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+                ${state.redSheetAll ? '赤シート：ON（タップでめくる）' : '赤シートで隠す'}
+              </button>
+            </div>
+          </div>
+
+          <!-- 穴埋め一覧テーブル -->
+          ${showFill ? `
+            <section class="rounded-3xl bg-[#FFFDF9] dark:bg-[#26221F] border border-stone-200/80 dark:border-stone-800 shadow-[0_6px_24px_rgb(120,90,60,0.05)] overflow-hidden">
+              <div class="px-5 py-4 border-b border-stone-100 dark:border-stone-800 flex items-center justify-between">
+                <h2 class="text-base font-extrabold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+                  穴埋め問題 答え一覧（①〜㉚）
+                </h2>
+                <span class="text-xs text-stone-400 font-semibold">${fillItems.length} 問</span>
+              </div>
+              <div class="divide-y divide-stone-100 dark:divide-stone-800">
+                ${fillItems.length === 0 ? '<p class="p-6 text-sm text-center text-stone-400">未習得の穴埋め問題はありません！</p>' : ''}
+                ${fillItems.map(q => `
+                  <div class="p-4 sm:px-6 hover:bg-amber-50/30 dark:hover:bg-stone-800/30 transition">
+                    <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+                      <span class="shrink-0 w-9 h-7 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-xs font-extrabold flex items-center justify-center">
+                        Q${q.id}
+                      </span>
+                      <div class="flex-1 space-y-2">
+                        <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                          ${q.parts.map((p, idx) => idx < q.blanks.length ? `${p}<span class="font-bold text-orange-600 dark:text-orange-400">(${q.blanks[idx].num})</span>` : p).join('')}
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                          ${q.blanks.map(b => {
+                            const key = `fill-${b.num}`;
+                            const isHidden = state.redSheetAll && !state.redSheetRevealed[key];
+                            return `
+                              <div class="inline-flex items-center gap-1.5">
+                                <span class="text-xs font-extrabold text-stone-400">${b.num}</span>
+                                <button type="button" data-sheet-key="${key}" class="red-sheet-item px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold border ${isHidden ? 'red-sheet-hidden' : 'red-sheet-revealed bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-200 dark:border-amber-800'}">
+                                  ${b.answer}
+                                </button>
+                              </div>
+                            `;
+                          }).join('')}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- 記述式一覧 -->
+          ${showEssay ? `
+            <section class="rounded-3xl bg-[#FFFDF9] dark:bg-[#26221F] border border-stone-200/80 dark:border-stone-800 shadow-[0_6px_24px_rgb(120,90,60,0.05)] overflow-hidden">
+              <div class="px-5 py-4 border-b border-stone-100 dark:border-stone-800 flex items-center justify-between">
+                <h2 class="text-base font-extrabold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                  記述式問題 模範解答一覧（全10問）
+                </h2>
+                <span class="text-xs text-stone-400 font-semibold">${essayItems.length} 問</span>
+              </div>
+              <div class="divide-y divide-stone-100 dark:divide-stone-800">
+                ${essayItems.length === 0 ? '<p class="p-6 text-sm text-center text-stone-400">未習得の記述式問題はありません！</p>' : ''}
+                ${essayItems.map(eq => {
+                  const key = `essay-${eq.id}`;
+                  const isHidden = state.redSheetAll && !state.redSheetRevealed[key];
+                  return `
+                    <div class="p-4 sm:px-6 space-y-2.5">
+                      <div class="flex items-start gap-2.5">
+                        <span class="shrink-0 px-2 py-0.5 rounded-lg bg-stone-800 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-extrabold mt-0.5">
+                          記${eq.id}
+                        </span>
+                        <p class="text-sm font-bold text-stone-800 dark:text-stone-100 leading-snug">
+                          ${eq.question}
+                        </p>
+                      </div>
+                      <div data-sheet-key="${key}" class="red-sheet-item p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed border ${isHidden ? 'red-sheet-hidden min-h-[3.5rem]' : 'red-sheet-revealed bg-emerald-50/70 dark:bg-emerald-950/30 text-stone-700 dark:text-stone-200 border-emerald-200/70 dark:border-emerald-800/60'}">
+                        ${eq.modelAnswer}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function attachAnswersListeners() {
+      document.querySelectorAll('.ans-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.answerFilter = btn.dataset.ansFilter;
+          saveState();
+          render();
+        });
+      });
+
+      const redBtn = document.getElementById('toggle-red-sheet');
+      if (redBtn) {
+        redBtn.addEventListener('click', () => {
+          state.redSheetAll = !state.redSheetAll;
+          state.redSheetRevealed = {};
+          saveState();
+          render();
+        });
+      }
+
+      document.querySelectorAll('.red-sheet-item').forEach(el => {
+        el.addEventListener('click', () => {
+          if (!state.redSheetAll) return;
+          const key = el.dataset.sheetKey;
+          state.redSheetRevealed[key] = !state.redSheetRevealed[key];
+          saveState();
+          render();
+        });
+      });
+    }
+
+    // HTMLエスケープ
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==========================================
+    // グローバルイベント設定
+    // ==========================================
+    let pendingResetScope = 'all'; // 'all' | 'fill' | 'essay'
+
+    function openResetModal(scope) {
+      pendingResetScope = scope;
+      const titleEl = document.getElementById('reset-modal-title');
+      const descEl = document.getElementById('reset-modal-desc');
+      if (scope === 'fill') {
+        titleEl.textContent = '穴埋め問題をリセットしますか？';
+        descEl.textContent = '穴埋め21問の入力内容と判定結果をリセットし、Q1からもう一度解き直せます。';
+      } else if (scope === 'essay') {
+        titleEl.textContent = '記述式対策をリセットしますか？';
+        descEl.textContent = '記述式10問のメモと自己採点結果をすべて初期状態に戻します。';
+      } else {
+        titleEl.textContent = 'すべての学習記録をリセットしますか？';
+        descEl.textContent = '穴埋め問題の解答履歴や、記述式のメモ・自己採点結果がすべて初期状態に戻ります。';
+      }
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      saveState();
+      render();
+    });
+
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('reset-open-btn').addEventListener('click', () => openResetModal('all'));
+    document.getElementById('reset-cancel-btn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('reset-confirm-btn').addEventListener('click', () => {
+      if (pendingResetScope === 'fill') {
+        state.fillInputs = {};
+        state.fillResults = {};
+        state.fillHints = {};
+        state.currentFillIdx = 0;
+        state.fillFilter = 'all';
+        showToast('穴埋め問題をリセットしました！Q1からスタートしよう');
+      } else if (pendingResetScope === 'essay') {
+        state.essayInputs = {};
+        state.essayStatus = {};
+        state.essayOpenModel = {};
+        showToast('記述式対策をリセットしました！');
+      } else {
+        const dark = state.darkMode;
+        state = { ...defaultState, darkMode: dark };
+        showToast('すべての学習記録をリセットしました');
+      }
+      saveState();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      render();
+    });
+
+    // 初期描画
+    render();
+  </script>
+</body>
+</html>
